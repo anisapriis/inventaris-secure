@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Masuk{% endblock %}
+{% block content %}
+<div style="min-height:100vh;display:grid;grid-template-columns:1fr 1fr">
+<div style="background:linear-gradient(160deg,#0b2a5b,#2563eb);color:#fff;padding:60px 48px;display:flex;flex-direction:column;justify-content:center">
+<div style="font-size:44px">📦</div>
+<h1 style="font-size:34px;margin-top:10px">Sistem Inventaris Barang</h1>
+<p style="color:#c7d8ff;max-width:340px">Catat stok, pantau barang yang menipis, dan kelola data dengan hak akses sesuai peran.</p></div>
+<div style="display:flex;align-items:center;justify-content:center;padding:24px">
+<div style="width:100%;max-width:340px">
+<h2>Masuk</h2>
+{% with m = get_flashed_messages(with_categories=true) %}{% for c,t in m %}<div class="msg">{{ t }}</div>{% endfor %}{% endwith %}
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Username</label><input name="username" required autofocus autocomplete="username">
+<label>Password</label><input name="password" type="password" required autocomplete="current-password">
+<button style="width:100%">Masuk</button></form></div></div></div>
+<style>@media(max-width:760px){div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}}</style>
+{% endblock %}

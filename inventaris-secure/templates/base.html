@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Inventaris{% endblock %}</title>
+<style>
+:root{--bg:#eef3fb;--ink:#0f1e3d;--mute:#5a6b8c;--line:#dbe4f3;--card:#fff;--acc:#2563eb;--acc2:#1d4ed8;--warn:#b45309;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.layout{display:flex;min-height:100vh}
+aside{width:240px;background:linear-gradient(180deg,#0b2a5b,#1e40af);color:#e7efff;padding:26px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+aside .brand{font-size:20px;font-weight:700;padding:0 10px 20px}
+aside a{color:#cfdcff;text-decoration:none;padding:11px 14px;border-radius:10px;font-size:15px;font-weight:500}
+aside a:hover{background:rgba(255,255,255,.12);color:#fff}
+aside a.on{background:#fff;color:#1e3a8a;font-weight:600}
+aside .who{margin-top:auto;padding:14px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px}
+aside .who small{display:block;color:#b6c8f5}
+aside .who button{margin-top:10px;width:100%;background:#fff;color:#1e3a8a}
+aside .who button:hover{background:#e0eaff}
+main{flex:1;min-width:0;padding:34px 40px}
+h1,h2,h3{margin:0 0 14px;line-height:1.25}
+h2{font-size:27px;color:#0b2a5b}
+.card{background:var(--card);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 4px 18px rgba(30,64,175,.08)}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px;margin-bottom:20px}
+.stat{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(30,64,175,.08)}
+.stat small{color:var(--mute);font-size:14px}
+.stat b{display:block;font-size:30px;margin-top:4px;color:#0b2a5b}
+.stat.main{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff}
+.stat.main small{color:#c7d8ff}.stat.main b{font-size:36px;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:11px 10px;background:#f3f7ff}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+td{padding:13px 10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td,tr:hover>td{background:#f8faff}
+input{width:100%;padding:11px 14px;margin:4px 0 14px;border:1.5px solid #c5d3ee;border-radius:10px;font:inherit;background:#fff}
+input:focus{border-color:var(--acc);outline:3px solid #bfd3ff}
+button:focus-visible,a:focus-visible{outline:3px solid #bfd3ff;outline-offset:1px}
+label{font-size:14px;font-weight:600;color:#23375f}
+button,.btn{background:var(--acc);color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block;font:inherit;font-size:14px;font-weight:600}
+button:hover,.btn:hover{background:var(--acc2)}
+.btn.ghost{background:#e4ecff;color:#1e3a8a}.btn.ghost:hover{background:#d3e0ff}
+.danger{background:#fee2e2;color:#b91c1c}.danger:hover{background:#fecaca}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:16px}.bar form{flex:1;display:flex;gap:8px}.bar input{margin:0}
+.msg{padding:11px 15px;border-radius:10px;margin-bottom:16px;background:#fee2e2;color:#b91c1c}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.ok{background:#dcfce7;color:#166534}.low{background:#fef3c7;color:var(--warn)}.out{background:#fee2e2;color:#b91c1c}
+.num{text-align:right}
+form.inline{display:inline}
+.muted{color:var(--mute)}
+@media(max-width:760px){.layout{flex-direction:column}aside{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}aside .who{margin:0 0 0 auto;padding:8px 12px}.grid{grid-template-columns:1fr}main{padding:20px 14px}}
+</style></head><body>
+{% if session.user_id %}
+<div class="layout"><aside>
+<div class="brand">📦 Inventaris</div>
+<a href="{{ url_for('dashboard') }}" class="{{ 'on' if request.endpoint=='dashboard' }}">Dashboard</a>
+<a href="{{ url_for('items') }}" class="{{ 'on' if request.endpoint in ('items','item_add','item_edit') }}">Data barang</a>
+{% if session.role == 'admin' %}<a href="{{ url_for('admin') }}" class="{{ 'on' if request.endpoint=='admin' }}">Panel admin</a>{% endif %}
+<div class="who"><b>{{ session.username }}</b><small>Role: {{ session.role }}</small>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}" style="display:none"><button>Keluar</button></form></div>
+</aside><main>
+{% else %}<main style="max-width:none;padding:0">{% endif %}
+{% if session.user_id %}{% with m = get_flashed_messages(with_categories=true) %}{% for c,t in m %}<div class="msg">{{ t }}</div>{% endfor %}{% endwith %}{% endif %}
+{% block content %}{% endblock %}
+</main>{% if session.user_id %}</div>{% endif %}
+</body></html>

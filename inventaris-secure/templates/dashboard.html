@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="grid">
+<div class="stat main"><small>Nilai inventaris</small><b>Rp {{ "{:,}".format(stat.nilai).replace(",", ".") }}</b></div>
+<div class="stat"><small>Jenis barang</small><b>{{ stat.n }}</b></div>
+<div class="stat"><small>Total stok</small><b>{{ stat.total_stok }}</b></div></div>
+<div class="card"><h3>Stok menipis</h3>
+{% if menipis %}<table><tr><th>Nama</th><th>Kategori</th><th class="num">Stok</th></tr>
+{% for i in menipis %}<tr><td>{{ i.nama }}</td><td class="muted">{{ i.kategori }}</td><td class="num"><span class="pill {{ 'out' if i.stok == 0 else 'low' }}">{{ i.stok }}</span></td></tr>{% endfor %}</table>
+{% else %}<p class="muted">Semua stok aman. Barang dengan stok di bawah 10 akan muncul di sini.</p>{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Access Denied{% endblock %}
+{% block content %}
+<div class="card"><h2 style="color:var(--bad)">403 - ACCESS DENIED</h2>
+<p>Role Anda tidak memiliki izin untuk membuka halaman ini.</p>
+<a class="btn" href="{{ url_for('dashboard') }}">Kembali ke Dashboard</a></div>
+{% endblock %}

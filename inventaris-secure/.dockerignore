@@ -1,0 +1,12 @@
+.env
+.git
+.gitignore
+__pycache__/
+*.pyc
+*.db
+venv/
+.venv/
+tests/
+test_security.py
+README.md
+screenshots/

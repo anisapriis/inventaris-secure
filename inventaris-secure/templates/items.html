@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Data barang{% endblock %}
+{% block content %}
+<h2>Data barang</h2>
+<div class="card">
+<div class="bar"><form method="get"><input name="q" value="{{ q }}" placeholder="Cari nama atau kategori"><button>Cari</button></form>
+{% if session.role == 'admin' %}<a class="btn" href="{{ url_for('item_add') }}">Tambah barang</a>{% endif %}</div>
+<table><tr><th>ID</th><th>Nama</th><th>Kategori</th><th class="num">Stok</th><th class="num">Harga</th>{% if session.role == 'admin' %}<th></th>{% endif %}</tr>
+{% for i in rows %}<tr><td class="muted">{{ i.id }}</td><td>{{ i.nama }}</td><td>{{ i.kategori }}</td>
+<td class="num"><span class="pill {{ 'out' if i.stok == 0 else ('low' if i.stok < 10 else 'ok') }}">{{ i.stok }}</span></td>
+<td class="num">Rp {{ "{:,}".format(i.harga).replace(",", ".") }}</td>
+{% if session.role == 'admin' %}<td class="num"><a class="btn ghost" href="{{ url_for('item_edit', item_id=i.id) }}">Ubah</a>
+<form class="inline" method="post" action="{{ url_for('item_delete', item_id=i.id) }}" onsubmit="return confirm('Hapus barang ini?')">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}" style="display:none"><button class="danger">Hapus</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="6" class="muted">Tidak ada barang yang cocok.</td></tr>{% endfor %}</table></div>
+{% endblock %}
